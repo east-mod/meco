@@ -448,5 +448,37 @@ public class FromDelehi12CodeMapper {
         m.put("\u0020\u202f\u1826\u180b\u1828\u0020", "\u0020\ue001\ue00c");
         m.put("\u0020\u202f\u1824\u180b\u1833\u0020", "\u0020\ue001\ue008\ue00c");
         m.put("\u0020\u202f\u1826\u180b\u1833\u0020", "\u0020\ue001\ue008\ue00c");
+
+        // Standalone uu / ueue question-particle ligatures in v1.2.0 (uu_00 / ueue_00 -> ᡭᡳ)
+        m.put("\u0020\u1824\u1824\u0020", "\ue001\ue011");
+        m.put("\u0020\u1826\u1826\u0020", "\ue001\ue011");
+
+        // Dangling / standalone MVS (U+180E) renders as 0-width invisible uni180E.mvs_00 in v1.2.0
+        // and acts as a joining break (handled in Delehi12TranslateRuleFrom).
+        m.put("\u0020\u180e\u0020", "");
+        m.put("\u0020\u180e", "");
+        m.put("\u180e\u0020", "");
+        m.put("\u180e", "");
+        m.put("\u1828\u180e\u0020", "\ue00c");
+        m.put("\u1828\u180e", "\ue00c");
+        m.put("\u182e\u180e", "\ue038");
+        m.put("\u182f\u180e", "\ue03b");
+        m.put("\u1836\u180e", "\ue00e");
+        m.put("\u1837\u180e", "\ue055");
+        chaghMapper.map.put("\u182d\u180e\u0020", "\ue032");
+        chaghMapper.map.put("\u182c\u180e", "\ue032");
+        chaghMapper.map.put("\u182d\u180e", "\ue032");
+        chaghMapper.map.put("\u1830\u182d\u180e", "\ue03d\ue032");
+        chaghMapper.map.put("\u1833\u182d\u180e", "\ue008\ue005\ue032");
+        hundiiMapper.map.put("\u182d\u180e\u0020", "\ue006\ue00d");
+        hundiiMapper.map.put("\u182c\u180e", "\ue032");
+        hundiiMapper.map.put("\u182d\u180e", "\ue006\ue00d");
+        hundiiMapper.map.put("\u1830\u182d\u180e", "\ue03d\ue006\ue00d");
+        hundiiMapper.map.put("\u1833\u182d\u180e", "\ue008\ue005\ue006\ue00d");
+        saarmag.map.put("\u182d\u180e\u0020", "\ue006\ue00d");
+        saarmag.map.put("\u182c\u180e", "\ue032");
+        saarmag.map.put("\u182d\u180e", "\ue006\ue00d");
+        saarmag.map.put("\u1830\u182d\u180e", "\ue03d\ue006\ue00d");
+        saarmag.map.put("\u1833\u182d\u180e", "\ue008\ue005\ue006\ue00d");
     }
 }

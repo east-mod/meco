@@ -20,11 +20,42 @@ public class Delehi12TranslateRuleFrom implements LetterTranslateRuleFrom {
 
     @Override
     public String getMapperCode(List<Character> pre, List<Character> stuf, String s, Nature nature) {
-        String result = resolveDevsgerI(pre, s);
+        String key = adjustKeyForMvsBoundary(pre, stuf, s);
+        String result = resolveDevsgerI(pre, key);
         if (result != null) {
             return result;
         }
-        result = FromDelehi12CodeMapper.mapper.get(s);
+        result = lookupMapper(pre, key, nature);
+        if (result != null) {
+            return result;
+        }
+        if (!key.equals(s)) {
+            result = resolveDevsgerI(pre, s);
+            if (result != null) {
+                return result;
+            }
+            return lookupMapper(pre, s, nature);
+        }
+        return null;
+    }
+
+    private String adjustKeyForMvsBoundary(List<Character> pre, List<Character> stuf, String s) {
+        String key = s;
+        // In v1.2.0, MVS (U+180E) acts as a joining break: a preceding letter takes its final form,
+        // and a following letter (when not part of a valid X+MVS+a/e rule) takes its initial form.
+        if (!CollectionUtils.isEmpty(stuf) && stuf.get(0) == '\u180e'
+                && !key.endsWith("\u0020") && !key.endsWith("\u180e")) {
+            key = key + "\u0020";
+        }
+        if (!CollectionUtils.isEmpty(pre) && pre.get(pre.size() - 1) == '\u180e'
+                && !key.startsWith("\u0020") && !key.startsWith("\u180e")) {
+            key = "\u0020" + key;
+        }
+        return key;
+    }
+
+    private String lookupMapper(List<Character> pre, String s, Nature nature) {
+        String result = FromDelehi12CodeMapper.mapper.get(s);
         if (result != null) {
             return result;
         }

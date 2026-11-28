@@ -147,6 +147,29 @@ class Delehi12TranslateTest {
                 from12ToZ52("\u1832\u1820\u1822\u183d\u1825\u180b\u1821\u182d"));
         // Opposite mixed-harmony: ᠪᠡᠠᠭ (e + a + g) -> masculine g_30 (ᡳᡪᡪᢇ)
         assertEquals("\u1873\u186a\u186a\u1887", from12ToZ52("\u182a\u1821\u1820\u182d"));
+
+        // Trailing / dangling MVS (U+180E) renders invisible and ends joining run
+        assertEquals(from12ToZ52("\u182e\u1821\u1837\u182d\u1821\u1833"),
+                from12ToZ52("\u182e\u1821\u1837\u182d\u1821\u1833\u180e")); // ᠮᠡᠷᠭᠡᠳ᠎ -> ᢌᡪᢞᢊᡪᡭᡧ
+        assertEquals("\u188c\u186a\u189e\u188a\u186a\u186d\u1867",
+                from12ToZ52("\u182e\u1821\u1837\u182d\u1821\u1833\u180e"));
+        assertEquals(from12ToZ52("\u182d\u1820\u1837"), from12ToZ52("\u182d\u1820\u1837\u180e")); // ᠭᠠᠷ᠎
+        assertEquals(from12ToZ52("\u1824\u182f\u1824\u1830"), from12ToZ52("\u1824\u182f\u1824\u1830\u180e")); // ᠤᠯᠤᠰ᠎
+        assertEquals(from12ToZ52("\u1828\u1822\u1833\u1826\u1828"), from12ToZ52("\u1828\u1822\u1833\u1826\u1828\u180e")); // ᠨᠢᠳᠦᠨ᠎
+        assertEquals(from12ToZ52("\u1820\u1834\u1820"), from12ToZ52("\u180e\u1820\u1834\u1820")); // ᠎ᠠᠴᠠ -> ᠠᠴᠠ
+        // Valid MVS (X + MVS + a/e) still works
+        assertEquals("\u1878\u186a\u1870\u1868", from12ToZ52("\u182c\u1820\u1828\u180e\u1820")); // ᠬᠠᠨ᠎ᠠ
+        assertEquals("\u1865\u186a\u188d\u1868", from12ToZ52("\u1820\u182e\u180e\u1820")); // ᠠᠮ᠎ᠠ
+
+        // Standalone uu / ueue question-particle ligatures in v1.2.0 (uu_00 / ueue_00 -> ᡭᡳ)
+        assertEquals("\u186d\u1873", from12ToZ52("\u1824\u1824")); // ᠤᠤ -> ᡭᡳ
+        assertEquals("\u186d\u1873", from12ToZ52("\u1826\u1826")); // ᠦᠦ -> ᡭᡳ
+        assertEquals("\u1865\u186d\u1873", from12ToZ52("\u1823\u1823")); // ᠣᠣ -> ᡥᡭᡳ (unchanged)
+        assertEquals("\u1865\u186d\u186c\u1873", from12ToZ52("\u1825\u1825")); // ᠥᠥ -> ᡥᡭᡬᡳ (unchanged)
+        assertEquals("\u1865\u186d\u186d\u1890", from12ToZ52("\u1824\u1824\u182f")); // ᠤᠤᠯ (3+ letters unchanged)
+        assertEquals("\u1865\u186d\u186c\u186d\u1890", from12ToZ52("\u1826\u1826\u182f")); // ᠦᠦᠯ (3+ letters unchanged)
+        // Reverse ᡭᡳ (\ue001\ue011) -> \u202f\u1824\u1824
+        assertEquals("\u202f\u1824\u1824", new LetterToTranslator(to12).translate("\ue001\ue011"));
     }
 
     @Test

@@ -141,6 +141,12 @@ class Delehi12TranslateTest {
         // Reverse standalone crownless i (\ue00e) -> \u1822\u180b (i_01), crowned (\ue000\ue00e) -> \u1822 (i_00)
         assertEquals("\u1822\u180b", new LetterToTranslator(to12).translate("\ue00e"));
         assertEquals("\u1822", new LetterToTranslator(to12).translate("\ue000\ue00e"));
+
+        // Mixed-harmony loanword ending in g: ᠲᠠᠢᠽᠥ᠋ᠡᠭ (a ... oe + e + g) -> feminine g_32 (ᢘᡪᡬᡬᢧᡭᡬᡪᡬᡨ)
+        assertEquals("\u1898\u186a\u186c\u186c\u18a7\u186d\u186c\u186a\u186c\u1868",
+                from12ToZ52("\u1832\u1820\u1822\u183d\u1825\u180b\u1821\u182d"));
+        // Opposite mixed-harmony: ᠪᠡᠠᠭ (e + a + g) -> masculine g_30 (ᡳᡪᡪᢇ)
+        assertEquals("\u1873\u186a\u186a\u1887", from12ToZ52("\u182a\u1821\u1820\u182d"));
     }
 
     @Test

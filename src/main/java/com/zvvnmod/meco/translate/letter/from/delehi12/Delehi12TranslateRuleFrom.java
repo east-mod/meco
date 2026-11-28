@@ -28,13 +28,28 @@ public class Delehi12TranslateRuleFrom implements LetterTranslateRuleFrom {
         if (result != null) {
             return result;
         }
-        if (nature.equals(Nature.CHAGH)) {
+        // For nature-dependent h/g forms in v1.2.0, the nearest preceding non-neutral vowel
+        // governs masculine vs feminine (e.g. mixed-harmony loanwords like ᠲᠠᠢᠽᠥ᠋ᠡᠭ -> g_32).
+        Nature effectiveNature = resolveEffectiveNature(pre, nature);
+        if (effectiveNature.equals(Nature.CHAGH)) {
             return FromDelehi12CodeMapper.chaghMapper.get(s);
-        } else if (nature.equals(Nature.HUNDII)) {
+        } else if (effectiveNature.equals(Nature.HUNDII)) {
             return FromDelehi12CodeMapper.hundiiMapper.get(s);
         } else {
             return FromDelehi12CodeMapper.saarmag.get(s);
         }
+    }
+
+    private Nature resolveEffectiveNature(List<Character> pre, Nature fallback) {
+        if (!CollectionUtils.isEmpty(pre)) {
+            for (int i = pre.size() - 1; i >= 0; i--) {
+                Nature n = MglUnicodeBlock.getCodeNature(pre.get(i));
+                if (!n.equals(Nature.SAARMAG)) {
+                    return n;
+                }
+            }
+        }
+        return fallback;
     }
 
     private String resolveDevsgerI(List<Character> pre, String s) {

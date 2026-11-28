@@ -13,6 +13,7 @@ import lombok.Getter;
 public enum CodeType {
     Zvvnmod(CodeSeries.Shape),
     Delehi(CodeSeries.Letter),
+    Delehi_1_2(CodeSeries.Letter),
     Menk_Shape(CodeSeries.Shape),
     Menk_Letter(CodeSeries.Letter),
     Oyun(CodeSeries.Letter),

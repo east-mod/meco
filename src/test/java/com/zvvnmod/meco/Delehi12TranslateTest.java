@@ -1,0 +1,105 @@
+package com.zvvnmod.meco;
+
+import com.zvvnmod.meco.translate.enumeration.CodeType;
+import com.zvvnmod.meco.translate.letter.from.LetterFromTranslator;
+import com.zvvnmod.meco.translate.letter.from.delehi.DelehiTranslateRuleFrom;
+import com.zvvnmod.meco.translate.letter.from.delehi12.Delehi12TranslateRuleFrom;
+import com.zvvnmod.meco.translate.letter.to.LetterToTranslator;
+import com.zvvnmod.meco.translate.letter.to.delehi12.Delehi12TranslateRuleTo;
+import com.zvvnmod.meco.translate.shape.ShapeTranslator;
+import com.zvvnmod.meco.translate.shape.to.z52.Z52TranslateRuleTo;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class Delehi12TranslateTest {
+
+    private final DelehiTranslateRuleFrom from11 = new DelehiTranslateRuleFrom();
+    private final Delehi12TranslateRuleFrom from12 = new Delehi12TranslateRuleFrom();
+    private final Delehi12TranslateRuleTo to12 = new Delehi12TranslateRuleTo();
+    private final Z52TranslateRuleTo toZ52 = new Z52TranslateRuleTo();
+
+    private String from12ToZ52(String s) {
+        String zv = new LetterFromTranslator(from12).translate(s);
+        return new ShapeTranslator(toZ52).translate(zv);
+    }
+
+    private String from11ToZ52(String s) {
+        String zv = new LetterFromTranslator(from11).translate(s);
+        return new ShapeTranslator(toZ52).translate(zv);
+    }
+
+    @Test
+    void testCodeTypeLookup() {
+        assertEquals(CodeType.Delehi_1_2, CodeType.get("delehi_1_2"));
+        assertEquals(CodeType.Delehi_1_2, CodeType.get("DELEHI_1_2"));
+        assertEquals(CodeType.Delehi, CodeType.get("delehi"));
+    }
+
+    @Test
+    void testV12SuffixesNoFvsLeaks() {
+        // ᠳ᠋ᠦ᠍ (d+FVS1+ue+FVS3) -> ᢙᡳ (round belly, no \u180d leak)
+        String du = from12ToZ52("\u1821\u182d\u1826\u1828\u202f\u1833\u180b\u1826\u180d");
+        assertFalse(du.contains("\u180d"), "Should not leak FVS3: " + du);
+        assertTrue(du.endsWith(" \u1899\u1873"), "Expected d + round belly: " + du);
+
+        // ᠲᠦ᠍ (t+ue+FVS3) -> ᢘᡳ (round belly, no \u180d leak)
+        String tu = from12ToZ52("\u182d\u1821\u1837\u202f\u1832\u1826\u180d");
+        assertFalse(tu.contains("\u180d"), "Should not leak FVS3: " + tu);
+        assertTrue(tu.endsWith(" \u1898\u1873"), "Expected t + round belly: " + tu);
+
+        // ᠬᠦ᠌ (h+ue+FVS2) -> ᢋᡭ (no shelb, no \u180c leak)
+        String hu = from12ToZ52("\u182c\u1826\u180c");
+        assertFalse(hu.contains("\u180c"), "Should not leak FVS2: " + hu);
+        assertEquals("\u188b\u186d", hu);
+    }
+
+    @Test
+    void testV12ShBeforeIAndFvs2() {
+        // 2-letter shi stays dotted (L43)
+        assertEquals("\u1897\u186b", from12ToZ52("\u1831\u1822"));
+        // medial sh+i drops dots (L36), sh+FVS2+i keeps dots
+        String dropped = from12ToZ52("\u1820\u1831\u1822");
+        String kept = from12ToZ52("\u1820\u1831\u180c\u1822");
+        assertFalse(kept.contains("\u180c"));
+        assertTrue(dropped.contains("\u1894"), "sh+i should drop dots to s: " + dropped);
+        assertTrue(kept.contains("\u1897"), "sh+FVS2+i should keep dotted sh: " + kept);
+    }
+
+    @Test
+    void testV12InitConsonantFinalRoundVowels() {
+        // L42: lu -> tail (\u186d), lu+FVS2 -> round (\u1873)
+        assertEquals("\u188f\u186d", from12ToZ52("\u182f\u1824"));
+        assertEquals("\u188f\u1873", from12ToZ52("\u182f\u1824\u180c"));
+        // Meanwhile Delehi 1.1 remains completely unchanged
+        assertEquals("\u188f\u1873", from11ToZ52("\u182f\u1824"));
+    }
+
+    @Test
+    void testV12InitialDBeforeFinalVowel() {
+        // L41: 2-letter da -> d_11 (\u1899), >2-letter dan -> d_10 (\u1898)
+        assertEquals("\u1899\u1867", from12ToZ52("\u1833\u1820"));
+        assertEquals("\u1898\u186a\u1867", from12ToZ52("\u1833\u1820\u1828"));
+        // Delehi 1.1 unchanged
+        assertEquals("\u1898\u1867", from11ToZ52("\u1833\u1820"));
+    }
+
+    @Test
+    void testToDelehi12AndRoundTrip() {
+        String[] samples = {
+                "\u182c\u1826\u180c",                             // ᠬᠦ᠌
+                "\u182f\u1824\u180c",                             // ᠯᠤ᠌
+                "\u1820\u1831\u180c\u1822",                       // ᠠᠱ᠌ᠢ
+                "\u1821\u182d\u1826\u1828\u202f\u1833\u180b\u1826\u180d", // ᠡᠭᠦᠨ ᠳ᠋ᠦ᠍
+                "\u182d\u1821\u1837\u202f\u1832\u1826\u180d",     // ᠭᠡᠷ ᠲᠦ᠍
+        };
+        for (String src : samples) {
+            String zv = new LetterFromTranslator(from12).translate(src);
+            String back = new LetterToTranslator(to12).translate(zv);
+            String rtZv = new LetterFromTranslator(from12).translate(back);
+            String z52Orig = new ShapeTranslator(toZ52).translate(zv);
+            String z52Rt = new ShapeTranslator(toZ52).translate(rtZv);
+            assertEquals(z52Orig, z52Rt, "Round-trip Z52 mismatch for " + src + " -> back=" + back);
+        }
+    }
+}

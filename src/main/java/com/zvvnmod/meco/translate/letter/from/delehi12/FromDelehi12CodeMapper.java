@@ -334,8 +334,8 @@ public class FromDelehi12CodeMapper {
         m.put("\u0020\u1827\u180b\u0020", "\ue000\ue058");
         m.put("\u1827\u180b\u0020", "\ue058");
         // lh (1840), zhi (1841), chi (1842) — missing in v1.1
-        m.put("\u0020\u1840\u0020", "\ue039\ue000\ue066");
-        m.put("\u0020\u1840", "\ue039\ue000\ue066");
+        m.put("\u0020\u1840\u0020", "\ue039\ue066");
+        m.put("\u0020\u1840", "\ue039\ue066");
         m.put("\u1840", "\ue03a\ue066");
         m.put("\u1840\u0020", "\ue03a\ue067");
         m.put("\u0020\u1841\u0020", "\ue066");

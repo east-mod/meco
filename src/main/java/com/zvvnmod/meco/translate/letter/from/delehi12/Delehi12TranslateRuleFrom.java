@@ -66,16 +66,22 @@ public class Delehi12TranslateRuleFrom implements LetterTranslateRuleFrom {
         return MglUnicodeBlock.getCodeNature(c);
     }
 
+    private static boolean isExtendedMongolianLetter(char c) {
+        return c >= '\u1840' && c <= '\u1842';
+    }
+
     @Override
     public boolean isTranslateCodePoint(char c) {
-        return MglUnicodeBlock.isNormalLetter(c) || MglUnicodeBlock.isFreeVariationSelector(c) ||
+        return MglUnicodeBlock.isNormalLetter(c) || isExtendedMongolianLetter(c) ||
+                MglUnicodeBlock.isFreeVariationSelector(c) ||
                 MglUnicodeBlock.isVowelSeparator(c) || DelehiCodeBlock.isWordConnector(c) ||
                 MglUnicodeBlock.otherMongolianCode(c);
     }
 
     @Override
     public boolean isWordCodePoint(char c) {
-        return MglUnicodeBlock.isNormalLetter(c) || MglUnicodeBlock.isFreeVariationSelector(c) ||
+        return MglUnicodeBlock.isNormalLetter(c) || isExtendedMongolianLetter(c) ||
+                MglUnicodeBlock.isFreeVariationSelector(c) ||
                 MglUnicodeBlock.isVowelSeparator(c) || MglUnicodeBlock.otherMongolianCode(c);
     }
 }

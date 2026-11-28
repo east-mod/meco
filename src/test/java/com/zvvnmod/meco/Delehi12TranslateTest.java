@@ -85,6 +85,19 @@ class Delehi12TranslateTest {
     }
 
     @Test
+    void testV12ExtendedLettersLhZhiChi() {
+        // ᠯᠣᠪᠰᠠᠩᠷᠠᡁᠪᠠ ᠶ᠋ᠢᠨ (contains U+1841 ᡁ in the middle of the word)
+        String z52 = from12ToZ52("\u182f\u1823\u182a\u1830\u1820\u1829\u1837\u1820\u1841\u182a\u1820\u202f\u1836\u180b\u1822\u1828");
+        assertFalse(z52.contains("\u1841"), "U+1841 should be translated, not passed through: " + z52);
+        assertEquals("\u188f\u186d\u1873\u1894\u186a\u186a\u188a\u189e\u186a\u18a8\u1873\u186a\u1868 \u186c\u186c\u1867", z52);
+
+        // U+1840 (ᡀ) LHA -> ᢏᢨ
+        String lh = from12ToZ52("\u1840\u1820\u1830\u1820");
+        assertFalse(lh.contains("\u1840"));
+        assertTrue(lh.startsWith("\u188f\u18a8"), "Expected LHA -> ᢏᢨ: " + lh);
+    }
+
+    @Test
     void testToDelehi12AndRoundTrip() {
         String[] samples = {
                 "\u182c\u1826\u180c",                             // ᠬᠦ᠌

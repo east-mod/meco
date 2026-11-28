@@ -98,6 +98,27 @@ class Delehi12TranslateTest {
     }
 
     @Test
+    void testV12FinalAndMedialAEFvs1() {
+        // ᠪᠧᠲ᠋ᠠ᠋ -> ᡳᢟᢘᡨ (final a+FVS1 -> left-turning tail \u1868, no \u180b leak)
+        assertEquals("\u1873\u189f\u1898\u1868", from12ToZ52("\u182a\u1827\u1832\u180b\u1820\u180b"));
+        // ᠨᠠ᠋ / ᠨᠡ᠋ -> ᡯᡨ
+        assertEquals("\u186f\u1868", from12ToZ52("\u1828\u1820\u180b"));
+        assertEquals("\u186f\u1868", from12ToZ52("\u1828\u1821\u180b"));
+        // ᠨᠠ᠋ᠨ -> medial a+FVS1 (double tooth)
+        assertEquals("\u186f\u186a\u186a\u1867", from12ToZ52("\u1828\u1820\u180b\u1828"));
+        // Bowed consonant + final a/e + FVS1 (no \u180b leak)
+        for (String w : new String[]{
+                "\u1820\u182a\u1820\u180b", "\u1820\u182a\u1821\u180b",
+                "\u1820\u182b\u1820\u180b", "\u1820\u182c\u1821\u180b",
+                "\u1820\u182d\u1821\u180b", "\u1820\u183a\u1820\u180b",
+                "\u1820\u1839\u1820\u180b", "\u1820\u180b", "\u1821\u180b"
+        }) {
+            String z = from12ToZ52(w);
+            assertFalse(z.contains("\u180b"), "Should not leak FVS1 for " + w + ": " + z);
+        }
+    }
+
+    @Test
     void testToDelehi12AndRoundTrip() {
         String[] samples = {
                 "\u182c\u1826\u180c",                             // ᠬᠦ᠌

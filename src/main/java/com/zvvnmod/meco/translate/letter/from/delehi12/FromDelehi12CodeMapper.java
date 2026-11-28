@@ -39,10 +39,15 @@ public class FromDelehi12CodeMapper {
         // 1. Vowels a/e/i/o/u/oe/ue FVS1/FVS2/FVS3 rules in v1.2.0
         // ------------------------------------------------------------------
         // a (1820) & e (1821)
+        m.put("\u0020\u1820\u180b\u0020", "\ue000\ue00d"); // a_01
+        m.put("\u0020\u1821\u180b\u0020", "\ue00d");       // e_01
         m.put("\u0020\u1820\u180c\u0020", "\ue00d");       // a_02
         m.put("\u0020\u1820\u180d\u0020", "\ue000\ue00c"); // a_03
+        m.put("\u1820\u180b\u0020", "\ue00d");             // a_31 (left-turning tail)
+        m.put("\u1821\u180b\u0020", "\ue00d");             // e_31 (left-turning tail)
         m.put("\u1820\u180c\u0020", "\ue00c");             // a_32
         m.put("\u1821\u180c\u0020", "\ue00c");             // e_32
+        m.put("\u1820\u180b", "\ue005\ue005");             // a_21 (double tooth)
         m.put("\u1820\u180c", "\ue005");
         m.put("\u1821\u180c", "\ue005");
         m.put("\u1821\u180b", "\ue005");
@@ -217,11 +222,35 @@ public class FromDelehi12CodeMapper {
                 }
             }
         }
-        // b + a/e + FVS1 (180B) in v1.2.0
+        // Bowed consonants + final a/e + FVS1 (180B) in v1.2.0
         m.put("\u0020\u182a\u1820\u180b\u0020", "\ue07c\ue00d"); // ba_00
         m.put("\u0020\u182a\u1821\u180b\u0020", "\ue07c\ue00d"); // be_00
+        m.put("\u182a\u1820\u180b\u0020", "\ue07d\ue00d");       // ba_30
+        m.put("\u182a\u1821\u180b\u0020", "\ue07d\ue00d");       // be_30
         m.put("\u0020\u182a\u1821\u180b", "\ue029\ue005");       // b_10 + e_21
         m.put("\u0020\u182a\u1822\u180d", "\ue07f");             // bi_10
+        m.put("\u0020\u182b\u1820\u180b\u0020", "\ue089\ue00d"); // pa_00
+        m.put("\u0020\u182b\u1821\u180b\u0020", "\ue089\ue00d"); // pe_00
+        m.put("\u182b\u1820\u180b\u0020", "\ue08a\ue00d");       // pa_30
+        m.put("\u182b\u1821\u180b\u0020", "\ue08a\ue00d");       // pe_30
+        m.put("\u0020\u182c\u1821\u180b\u0020", "\ue094\ue00d"); // he_00
+        m.put("\u182c\u1821\u180b\u0020", "\ue095\ue00d");       // he_30
+        m.put("\u0020\u182d\u1821\u180b\u0020", "\ue094\ue00d"); // ge_00
+        m.put("\u182d\u1821\u180b\u0020", "\ue095\ue00d");       // ge_30
+        m.put("\u1830\u182d\u1821\u180b\u0020", "\ue03d\ue095\ue00d");
+        m.put("\u1833\u182d\u1821\u180b\u0020", "\ue008\ue005\ue095\ue00d");
+        m.put("\u0020\u1839\u1820\u180b\u0020", "\ue0a2\ue00d"); // fa_00
+        m.put("\u0020\u1839\u1821\u180b\u0020", "\ue0a2\ue00d"); // fe_00
+        m.put("\u1839\u1820\u180b\u0020", "\ue0a3\ue00d");       // fa_30
+        m.put("\u1839\u1821\u180b\u0020", "\ue0a3\ue00d");       // fe_30
+        m.put("\u0020\u183a\u1820\u180b\u0020", "\ue0b0\ue00d"); // ka_00
+        m.put("\u0020\u183a\u1821\u180b\u0020", "\ue0b0\ue00d"); // ke_00
+        m.put("\u183a\u1820\u180b\u0020", "\ue0b1\ue00d");       // ka_30
+        m.put("\u183a\u1821\u180b\u0020", "\ue0b1\ue00d");       // ke_30
+        m.put("\u0020\u183b\u1820\u180b\u0020", "\ue0b0\ue00d"); // kha_00
+        m.put("\u0020\u183b\u1821\u180b\u0020", "\ue0b0\ue00d"); // khe_00
+        m.put("\u183b\u1820\u180b\u0020", "\ue0b1\ue00d");       // kha_30
+        m.put("\u183b\u1821\u180b\u0020", "\ue0b1\ue00d");       // khe_30
 
         // ------------------------------------------------------------------
         // 4. L41: Initial d (1833) before word-final vowel -> d_11 (\ue045)

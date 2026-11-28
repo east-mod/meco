@@ -312,6 +312,9 @@ public class FromDelehi12CodeMapper {
         m.put("\u0020\u182c\u180b\u1821\u0020", "\ue034\ue00d");
         m.put("\u182c\u180b\u1821\u0020", "\ue028\ue028\ue00d");
 
+        // Neutral-vowel (SAARMAG, i-only) words ending in g (182D) render feminine g_32 (\ue006\ue00d) in v1.2.0
+        saarmag.map.put("\u182d\u0020", "\ue006\ue00d");
+
         // g (182D)
         m.put("\u0020\u182d\u180b\u0020", "\ue02f");
         m.put("\u0020\u182d\u180b", "\ue02f");

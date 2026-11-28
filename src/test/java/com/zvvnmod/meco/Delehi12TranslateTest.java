@@ -119,6 +119,24 @@ class Delehi12TranslateTest {
     }
 
     @Test
+    void testV12NeutralWordFinalGAndReverse() {
+        // ᠪᠢᠴᠢᠭ -> ᡳᡬᢚᡬᡬᡨ (neutral i-only word ending in g -> feminine g_32 in v1.2.0)
+        assertEquals("\u1873\u186c\u189a\u186c\u186c\u1868", from12ToZ52("\u182a\u1822\u1834\u1822\u182d"));
+        // ᠪᠢᠴᠢᠭ ᠦ᠋ᠨ -> ᡳᡬᢚᡬᡬᡨ ᡭᡧ
+        assertEquals("\u1873\u186c\u189a\u186c\u186c\u1868 \u186d\u1867",
+                from12ToZ52("\u182a\u1822\u1834\u1822\u182d\u202f\u1826\u180b\u1828"));
+        // Masculine word ending in g (ᠵᠠᠷᠯᠢᠭ) stays masculine g_30 (\u1887)
+        assertEquals("\u186c\u186a\u189e\u1891\u186c\u1887", from12ToZ52("\u1835\u1820\u1837\u182f\u1822\u182d"));
+        // Delehi 1.1 unchanged for ᠪᠢᠴᠢᠭ
+        assertEquals("\u1873\u186c\u189a\u186c\u1887", from11ToZ52("\u182a\u1822\u1834\u1822\u182d"));
+
+        // Reverse: ᡳᢟᢘᡨ -> ᠪᠧᠲ᠋ᠠ᠋ (attached a+FVS1, no MVS \u180e)
+        String zvBeta = new LetterFromTranslator(from12).translate("\u182a\u1827\u1832\u180b\u1820\u180b");
+        String revBeta = new LetterToTranslator(to12).translate(zvBeta);
+        assertEquals("\u182a\u1827\u1832\u180b\u1820\u180b", revBeta);
+    }
+
+    @Test
     void testToDelehi12AndRoundTrip() {
         String[] samples = {
                 "\u182c\u1826\u180c",                             // ᠬᠦ᠌

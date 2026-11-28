@@ -50,5 +50,9 @@ public class ToDelehi12CodeMapper {
         // in v1.2.0 bare C+1825 yields WITH-shelb (hoe_01/koe_01), so use C+1825+180c -> hoe_00/koe_00
         m.put("\ue09c", "\u182c\u1825\u180c");
         m.put("\ue0bc", "\u183a\u1825\u180c");
+
+        // Attached final a+FVS1 (a_31) after medial t/d (\ue043/\ue046) instead of detached MVS (\u180e\u1820)
+        m.put("\ue043\ue00d", "\u1832\u180b\u1820\u180b");
+        m.put("\ue046\ue00d", "\u1833\u180b\u1820\u180b");
     }
 }

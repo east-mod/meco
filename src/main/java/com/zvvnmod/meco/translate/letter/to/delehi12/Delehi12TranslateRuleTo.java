@@ -37,6 +37,9 @@ public class Delehi12TranslateRuleTo implements LetterTranslateRuleTo {
     }
 
     private String get(String preLetterCodes, String s) {
+        if (Strings.isEmpty(preLetterCodes) && "\ue00e".equals(s)) {
+            return "\u1822\u180b";
+        }
         MapperResult result = resolveUe00c(preLetterCodes, s);
         if (result.isRet()) {
             return result.getSb();

@@ -134,6 +134,13 @@ class Delehi12TranslateTest {
         String zvBeta = new LetterFromTranslator(from12).translate("\u182a\u1827\u1832\u180b\u1820\u180b");
         String revBeta = new LetterToTranslator(to12).translate(zvBeta);
         assertEquals("\u182a\u1827\u1832\u180b\u1820\u180b", revBeta);
+
+        // NNBSP + i + FVS1 + MVS + e: ᠪᠣᠯᠤᠨᠠᠮ ᠢ᠋᠎ᠡ -> ᡴᡭᢑᡭᡱᡪᢍ ᡫᡨ
+        assertEquals("\u1874\u186d\u1891\u186d\u1871\u186a\u188d \u186b\u1868",
+                from12ToZ52("\u182a\u1823\u182f\u1824\u1828\u1820\u182e\u202f\u1822\u180b\u180e\u1821"));
+        // Reverse standalone crownless i (\ue00e) -> \u1822\u180b (i_01), crowned (\ue000\ue00e) -> \u1822 (i_00)
+        assertEquals("\u1822\u180b", new LetterToTranslator(to12).translate("\ue00e"));
+        assertEquals("\u1822", new LetterToTranslator(to12).translate("\ue000\ue00e"));
     }
 
     @Test

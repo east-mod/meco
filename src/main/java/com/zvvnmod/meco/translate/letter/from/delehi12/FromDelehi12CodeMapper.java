@@ -438,6 +438,11 @@ public class FromDelehi12CodeMapper {
         m.put("\u0020\u202f\u1836\u1822\u0020", "\u0020\ue04d\ue00e");
         m.put("\u0020\u202f\u1836\u1822\u1828\u0020", "\u0020\ue04d\ue006\ue00c");
 
+        // NNBSP + i + FVS1 + MVS + a/e (e.g. ᠪᠣᠯᠤᠨᠠᠮ ᠢ᠋᠎ᠡ -> ᡴᡭᢑᡭᡱᡪᢍ ᡫᡨ)
+        m.put("\u0020\u202f\u1822\u180b\u180e", "\u0020\ue00e");
+        m.put("\u0020\u202f\u1822\u180b\u180e\u1820\u0020", "\u0020\ue00e\ue00d");
+        m.put("\u0020\u202f\u1822\u180b\u180e\u1821\u0020", "\u0020\ue00e\ue00d");
+
         // NNBSP + u/ue + FVS1 + n/d (common in hiimor: ᠤ᠋ᠨ, ᠦ᠋ᠨ, ᠤ᠋ᠳ, ᠦ᠋ᠳ)
         m.put("\u0020\u202f\u1824\u180b\u1828\u0020", "\u0020\ue001\ue00c");
         m.put("\u0020\u202f\u1826\u180b\u1828\u0020", "\u0020\ue001\ue00c");

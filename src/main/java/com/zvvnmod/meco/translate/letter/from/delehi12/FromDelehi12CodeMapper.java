@@ -15,7 +15,7 @@ public class FromDelehi12CodeMapper {
     public static CodeMapper chaghMapper;
     public static CodeMapper hundiiMapper;
     public static CodeMapper saarmag;
-    public static char[] doubleIEhishig = {'\u1820', '\u1821', '\u1822', '\u1823', '\u1824'};
+    public static char[] doubleIEhishig = {'\u1820', '\u1821', '\u1823', '\u1824', '\u1827'};
 
     static {
         chaghMapper = copyOf(FromDelehiCodeMapper.chaghMapper);
@@ -433,7 +433,9 @@ public class FromDelehi12CodeMapper {
         m.put("\u0020\u202f\u1828", "\u0020\ue027");
         m.put("\u0020\u202f\u1828\u1826", "\u0020\ue027\ue008");
 
-        // L17: NNBSP + yi / yin (y_10 -> y_11 = \ue04d)
+        // L17: NNBSP + y defaults to hooked y_10 (\ue050) for non-i vowels (e.g.  ᠶᠤᠮ -> ᢜᡭᢍ),
+        // while NNBSP + yi / yin uses hookless y_11 (\ue04d)
+        m.put("\u0020\u202f\u1836", "\u0020\ue050");
         m.put("\u0020\u202f\u1836\u1822", "\u0020\ue04d\ue006");
         m.put("\u0020\u202f\u1836\u1822\u0020", "\u0020\ue04d\ue00e");
         m.put("\u0020\u202f\u1836\u1822\u1828\u0020", "\u0020\ue04d\ue006\ue00c");

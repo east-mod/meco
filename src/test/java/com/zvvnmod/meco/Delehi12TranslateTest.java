@@ -170,6 +170,21 @@ class Delehi12TranslateTest {
         assertEquals("\u1865\u186d\u186c\u186d\u1890", from12ToZ52("\u1826\u1826\u182f")); // ᠦᠦᠯ (3+ letters unchanged)
         // Reverse ᡭᡳ (\ue001\ue011) -> \u202f\u1824\u1824
         assertEquals("\u202f\u1824\u1824", new LetterToTranslator(to12).translate("\ue001\ue011"));
+
+        // Double i (1822+1822) renders as two single i_20 (ᡬᡬ), NOT triple shelb (ᡬᡬᡬ)
+        assertEquals("\u1894\u186c\u186c\u186d\u186a\u189a\u186b",
+                from12ToZ52("\u1830\u1822\u1822\u1833\u1834\u1822")); // ᠰᠢᠢᠳᠴᠢ -> ᢔᡬᡬᡭᡪᢚᡫ
+        assertEquals("\u1865\u186d\u186c\u1891\u186c\u186c\u1867",
+                from12ToZ52("\u1825\u182f\u1822\u1822\u1828")); // ᠥᠯᠢᠢᠨ -> ᡥᡭᡬᢑᡬᡬᡧ
+        // NNBSP + y before non-i vowels uses hooked y_10 (ᢜ), while NNBSP + yi/yin keeps hookless y_11 (ᡬ)
+        assertEquals("\u1874\u186d\u1891\u186a\u186a\u1873 \u189c\u186d\u188d",
+                from12ToZ52("\u182a\u1823\u182f\u182c\u1824\u202f\u1836\u1824\u182e")); // ᠪᠣᠯᠬᠤ ᠶᠤᠮ -> ᡴᡭᢑᡪᡪᡳ ᢜᡭᢍ
+        assertEquals("\u186c\u186a\u188e\u186a\u186a\u186a\u189e\u186a\u186a\u186a\u1894\u186a\u1867 \u189c\u186d\u188d",
+                from12ToZ52("\u1835\u1820\u182e\u182c\u1820\u1837\u1820\u182d\u1830\u1820\u1828\u202f\u1836\u1824\u182e")); // ᠵᠠᠮᠬᠠᠷᠠᠭᠰᠠᠨ ᠶᠤᠮ
+        assertEquals("\u1865\u1867 \u186c\u186c\u1867",
+                from12ToZ52("\u1820\u202f\u1836\u1822\u1828")); // ᠠ ᠶᠢᠨ -> ᡥᡧ ᡬᡬᡧ (unchanged)
+        assertEquals("\u1865\u1867 \u186c\u186b",
+                from12ToZ52("\u1820\u202f\u1836\u1822")); // ᠠ ᠶᠢ -> ᡥᡧ ᡬᡫ (unchanged)
     }
 
     @Test
